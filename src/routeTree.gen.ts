@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as EventsRouteImport } from './routes/events'
 import { Route as CtfRouteImport } from './routes/ctf'
 import { Route as AcademyRouteImport } from './routes/academy'
 import { Route as IndexRouteImport } from './routes/index'
@@ -29,6 +30,11 @@ const RankingRoute = RankingRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CtfRoute = CtfRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/academy': typeof AcademyRoute
   '/ctf': typeof CtfRoute
+  '/events': typeof EventsRoute
   '/login': typeof LoginRoute
   '/ranking': typeof RankingRoute
   '/register': typeof RegisterRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/academy': typeof AcademyRoute
   '/ctf': typeof CtfRoute
+  '/events': typeof EventsRoute
   '/login': typeof LoginRoute
   '/ranking': typeof RankingRoute
   '/register': typeof RegisterRoute
@@ -68,20 +76,36 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/academy': typeof AcademyRoute
   '/ctf': typeof CtfRoute
+  '/events': typeof EventsRoute
   '/login': typeof LoginRoute
   '/ranking': typeof RankingRoute
   '/register': typeof RegisterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/academy' | '/ctf' | '/login' | '/ranking' | '/register'
+  fullPaths:
+    | '/'
+    | '/academy'
+    | '/ctf'
+    | '/events'
+    | '/login'
+    | '/ranking'
+    | '/register'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/academy' | '/ctf' | '/login' | '/ranking' | '/register'
+  to:
+    | '/'
+    | '/academy'
+    | '/ctf'
+    | '/events'
+    | '/login'
+    | '/ranking'
+    | '/register'
   id:
     | '__root__'
     | '/'
     | '/academy'
     | '/ctf'
+    | '/events'
     | '/login'
     | '/ranking'
     | '/register'
@@ -91,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AcademyRoute: typeof AcademyRoute
   CtfRoute: typeof CtfRoute
+  EventsRoute: typeof EventsRoute
   LoginRoute: typeof LoginRoute
   RankingRoute: typeof RankingRoute
   RegisterRoute: typeof RegisterRoute
@@ -117,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ctf': {
@@ -147,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AcademyRoute: AcademyRoute,
   CtfRoute: CtfRoute,
+  EventsRoute: EventsRoute,
   LoginRoute: LoginRoute,
   RankingRoute: RankingRoute,
   RegisterRoute: RegisterRoute,
