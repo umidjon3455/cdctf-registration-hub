@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as CtfRouteImport } from './routes/ctf'
 import { Route as AcademyRouteImport } from './routes/academy'
@@ -18,6 +19,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RankingRoute = RankingRouteImport.update({
+  id: '/ranking',
+  path: '/ranking',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/academy': typeof AcademyRoute
   '/ctf': typeof CtfRoute
   '/login': typeof LoginRoute
+  '/ranking': typeof RankingRoute
   '/register': typeof RegisterRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/academy': typeof AcademyRoute
   '/ctf': typeof CtfRoute
   '/login': typeof LoginRoute
+  '/ranking': typeof RankingRoute
   '/register': typeof RegisterRoute
 }
 export interface FileRoutesById {
@@ -61,14 +69,22 @@ export interface FileRoutesById {
   '/academy': typeof AcademyRoute
   '/ctf': typeof CtfRoute
   '/login': typeof LoginRoute
+  '/ranking': typeof RankingRoute
   '/register': typeof RegisterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/academy' | '/ctf' | '/login' | '/register'
+  fullPaths: '/' | '/academy' | '/ctf' | '/login' | '/ranking' | '/register'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/academy' | '/ctf' | '/login' | '/register'
-  id: '__root__' | '/' | '/academy' | '/ctf' | '/login' | '/register'
+  to: '/' | '/academy' | '/ctf' | '/login' | '/ranking' | '/register'
+  id:
+    | '__root__'
+    | '/'
+    | '/academy'
+    | '/ctf'
+    | '/login'
+    | '/ranking'
+    | '/register'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,6 +92,7 @@ export interface RootRouteChildren {
   AcademyRoute: typeof AcademyRoute
   CtfRoute: typeof CtfRoute
   LoginRoute: typeof LoginRoute
+  RankingRoute: typeof RankingRoute
   RegisterRoute: typeof RegisterRoute
 }
 
@@ -86,6 +103,13 @@ declare module '@tanstack/react-router' {
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ranking': {
+      id: '/ranking'
+      path: '/ranking'
+      fullPath: '/ranking'
+      preLoaderRoute: typeof RankingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -124,6 +148,7 @@ const rootRouteChildren: RootRouteChildren = {
   AcademyRoute: AcademyRoute,
   CtfRoute: CtfRoute,
   LoginRoute: LoginRoute,
+  RankingRoute: RankingRoute,
   RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
